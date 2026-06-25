@@ -71,6 +71,7 @@ module LiveKit
         request,
         headers: auth_header(video_grant: VideoGrant.new(roomAdmin: true, room: room_name)),
       )
+      return nil if res.data.nil?
       if res.data.agent_dispatches.size > 0
         return res.data.agent_dispatches[0]
       end
@@ -89,7 +90,7 @@ module LiveKit
         request,
         headers: auth_header(video_grant: VideoGrant.new(roomAdmin: true, room: room_name)),
       )
-      res.data.agent_dispatches
+      res.data&.agent_dispatches || []
     end
   end
 end
