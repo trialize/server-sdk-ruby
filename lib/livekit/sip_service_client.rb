@@ -198,7 +198,11 @@ module LiveKit
       # Optional, max call duration in seconds
       max_call_duration: nil,
       # Optional, enable Krisp for this call
-      krisp_enabled: false
+      krisp_enabled: false,
+      # Optional, block until the callee ANSWERS (or the call fails /
+      # ringing_timeout elapses) instead of returning at dial time —
+      # protocol field 19 (CreateSIPParticipantRequest.wait_until_answered).
+      wait_until_answered: false
     )
       request = Proto::CreateSIPParticipantRequest.new(
         sip_trunk_id: sip_trunk_id,
@@ -213,7 +217,8 @@ module LiveKit
         hide_phone_number: hide_phone_number,
         ringing_timeout: ringing_timeout,
         max_call_duration: max_call_duration,
-        krisp_enabled: krisp_enabled
+        krisp_enabled: krisp_enabled,
+        wait_until_answered: wait_until_answered
       )
       self.rpc(
         :CreateSIPParticipant,
